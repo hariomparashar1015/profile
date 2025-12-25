@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<style>
+  :root {
+  --bg-main: #3e3054;
+  --bg-secondary: #23272b;
+  --text-main: #f5f6fa;
+  --text-secondary: #b2becd;
+  --accent: #4d94ff;
+  --accent-gradient: linear-gradient(90deg, #4d94ff 0%, #6c63ff 100%);
+  --card-bg: #23272b;
+  --border: #2c2f34;
+  --shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+
+html, body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+section {
+  padding: 80px 0;
+  scroll-margin-top: 80px; /* Offset for fixed navbar */
+}
+
+.navbar {
+  background: var(--bg-secondary) !important;
+  box-shadow: var(--shadow);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.navbar .navbar-brand {
+  font-weight: 700;
+  font-size: 1.8rem;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.navbar .nav-link {
+  color: var(--text-main) !important;
+  margin-left: 1rem;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.navbar .nav-link.active,
+.navbar .nav-link:hover {
+  color: var(--accent) !important;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.5s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: box-shadow: 0 0 20px rgba(103, 58, 183, 0.6);
+   border-color: var(--light-text);
+}
+ .profile-card:hover {
+            box-shadow: 0 0 20px rgba(103, 58, 183, 0.6); /* Glowing Purple Shadow on hover */
+            transform: translateY(-5px);
+            border-color: var(--light-text);
+
+        }
+
+.progress {
+  background: var(--border);
+  height: 1.5rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.progress-bar {
+  font-weight: 600;
+  font-size: 1rem;
+  background: var(--accent-gradient);
+  color: var(--text-main);
+  transition: width 1s cubic-bezier(0.4,0,0.2,1);
+}
+
+.form-control,
+.form-control:focus {
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  border: 2px solid whitesmoke;
+  box-shadow: 0 0 20px rgba(103, 58, 183, 0.6); /* Glowing Purple Shadow on hover */
+           
+}
+
+.btn-primary {
+  background: var(--accent-gradient);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: #6c63ff;
+}
+
+footer {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+footer a {
+  color: var(--text-main);
+  margin: 0 0.5rem;
+  transition: color 0.2s;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 991.98px) {
+  .navbar {
+    background: var(--bg-secondary) !important;
+  }
+  section {
+    padding: 60px 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  section {
+    padding: 40px 0;
+  }
+  .navbar .navbar-brand {
+    font-size: 1.2rem;
+  }
+}
+</style>
+<body>
+  <!-- Fixed Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" role="navigation" aria-label="Main Navigation">
+    <div class="container">
+      <a class="navbar-brand" href="#home">My Portfolio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class=" nav-link nav-link js-scroll-trigger" href="#home">Home</a></li>
+          <li class="nav-item"><a class=" nav-link nav-link js-scroll-trigger" href="#about">About</a></li>
+          <li class="nav-item"><a class=" nav-link nav-link js-scroll-trigger" href="#education">Education</a></li>
+          <li class="nav-item"><a class=" nav-link nav-link js-scroll-trigger" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class=" nav-link nav-link js-scroll-trigger" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class=" nav-link nav-link js-scroll-trigger" href="#hobby">Hobbies</a></li>
+          <li class="nav-item"><a class=" nav-link nav-link js-scroll-trigger" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home" class="vh-100 d-flex align-items-center justify-content-center text-center pe-5">
+    <div class="container">
+      <div class="row align-items-center">
+      <div class="col-lg-12 ms-5">
+      <h1 class="display-5 fw-bold">Hi, I'm <span>Hariom Parashar</span></h1>
+      <p class="lead">A passionate developer building modern web experiences.</p>
+      <div class="mt-4">
+        <a href="#projects" class="btn btn-primary btn-lg me-2 mt-2">View Projects</a>
+        <a href="#contact" class="btn btn-outline-light btn-lg mt-2">Contact Me</a>
+      </div>
+      
+     </div>
+   </div>
+   </div>
+  
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-5 bg-dark text-light">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-4 text-center mb-4  mx-auto">
+          <img style="height: 300px; width: 300px; " src="image/2.jpeg" alt="Profile Photo" class="img-fluid rounded-circle shadow">
+        </div>
+        <div class="col-md-8 mx-auto">
+          <h2>About Me</h2>
+          <p>
+            I am a web developer with a passion for building beautiful, responsive, and accessible websites. With expertise in HTML, CSS, Bootstrap, and modern frameworks, I strive to deliver seamless user experiences.
+          </p>
+          <ul class="list-unstyled">
+            <li><strong>Name:</strong> Hariom Parashar</li>
+            <li><strong>Email:</strong> hariomparashar1015@email.com</li>
+            <li><strong>Location:</strong> Ajmer, Rajasthan</li>
+            <li><strong>Freelance:</strong> Available</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+
+  <!---education----->
+
+
+    <section id="education" class="py-3 bg-section-alt  ">
+        <div class="container ">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-3 py-5">
+                    <h2 class="section-heading  text-light" >Education</h2>
+                </div>
+                <div class="col-lg-8 mx-auto">
+                    <div class="card mb-4 profile-card  " style="background-color:#3e3054">
+                        <div class="card-body ">
+                            <h4 class="card-title fw-bold  ">Bachelor of Computer Applications (BCA) - 1st Year</h4>
+                            <p class="card-subtitle mb-2">Star Infotech College, Ajmer</p>
+                            <p class="card-text">
+                                 Digital Logic, C Programming, Communicative English, Web-Devlopment
+                            </p>
+                            
+                        </div>
+                    </div>
+                    <div class="card mb-5 profile-card " style="background-color:#3e3054">
+                        <div class="card-body">
+                            <h4 class="card-title fw-bold ">High Secondary School (12<sup>th</sup>)</h4>
+                            <p class="card-subtitle mb-2 ">Shri Rameshwaram Vidaypeeth SR. Sec. School - Ajmer [2024-2025]</p>
+                            <p class="card-text ">
+                                 Science with focus on PCM.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="card mb-4 profile-card " style="background-color:#3e3054">
+                        <div class="card-body bg-">
+                            <h4 class="card-title fw-bold  ">Secondary School (10<sup>th</sup>)</h4>
+                            <p class="card-subtitle mb-2">Ramjus Public Secondary School,Ajmer</p>
+                            <p class="card-text">
+                                 Successfully completed matriculation with distinction.
+                            </p>
+                      
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                    <div class="container-fluid mt-3">
+                       <a href="Hariom Parashar.pdf" class="btn btn-primary btn-lg me-2 mt-2">View Resume</a>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    </section>
+
+   <!-- Skills Section -->
+  <section id="skills" class="py-5  text-light bg-dark">
+    <div class="container">
+      <h2 class="text-center mb-5">Skills</h2>
+      <div class="row justify-content-center" >
+        <div class="col-md-10">
+          <!-- Skill Progress Bars -->
+            <div class="col-12 mt-2">
+              <h5>HTML</h5>
+            <div class="progress mb-3" style="height:0.5rem">
+              <div class="progress-bar bg-primary" role="progressbar" style="width: 95%;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+          <div class="mb-4">
+            <h5>CSS</h5>
+            <div class="progress mb-3" style="height:0.5rem">
+              <div class="progress-bar bg-info" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+          <div class="mb-4">
+            <h5>BOOTSTRAP</h5>
+            <div class="progress mb-3" style="height:0.5rem">
+              <div class="progress-bar bg-warning" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+          <div class="mb-4">
+            <h5>C-LANGUAGE</h5>
+            <div class="progress mb-3" style="height:0.5rem">
+              <div class="progress-bar bg-secondary" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+          <!-- Add more skills as needed -->
+        </div>
+      </div>
+    </div>
+  
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-5 ">
+    <div class="container">
+      <h2 class="text-center mb-5">Projects</h2>
+      <div class="row g-4">
+        <!-- Project Card Example -->
+        <div class="col-md-5">
+          <div class="card bg-dark text-light h-100 shadow" data-aos="fade-up">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Global Adventures</h5>
+              <!-- <p class="card-text flex-grow-1">Brief description of the project, technologies used, and key features.</p>
+              <button class="btn btn-outline-light mt-2" data-bs-toggle="modal" data-bs-target="#project1Modal">Details</button> -->
+              <img src="image/p1.png" class="img-fluid mb-3">
+              <p>Detailed project description, challenges, solutions, and links to live demo and source code.</p>
+              <a href="https://hariomparashar1015.github.io/travels/" class="btn btn-outline-light" target="_blank">Live Demo</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2"></div>
+         <div class="col-md-5">
+          <div class="card bg-dark text-light h-100 shadow" data-aos="fade-up">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">HP Electronics</h5>
+              <!-- <p class="card-text flex-grow-1">Brief description of the project, technologies used, and key features.</p>
+              <button class="btn btn-outline-light mt-2" data-bs-toggle="modal" data-bs-target="#project1Modal">Details</button> -->
+              <img src="image/p2.png" class="img-fluid mb-3">
+              <p>Detailed project description, challenges, solutions, and links to live demo and source code.</p>
+              <a href="https://hariomparashar1015.github.io/electronic/" class="btn btn-outline-light" target="_blank">Live Demo</a>
+            </div>
+          </div>
+        </div>
+        <!-- Repeat for more projects -->
+      </div>
+    </div>
+
+
+    <!-- Project Modal Example -->
+    <div class="modal fade" id="project1Modal" tabindex="-1" aria-labelledby="project1ModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-light">
+          <div class="modal-header">
+            <h5 class="modal-title" id="project1ModalLabel">Project Title</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <img src="images/project1-large.jpg" class="img-fluid mb-3" alt="Project 1 Large Screenshot">
+            <p>Detailed project description, challenges, solutions, and links to live demo and source code.</p>
+            
+            <a href="https://hariomparashar1015.github.io/electronic/" class="btn btn-outline-light" target="_blank">Live Demo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <!-- Hobbies section -->
+
+  <section id="hobby" class="bg-dark">
+    <div class="container">
+      <div>
+        <h2 class="text-center mb-5">Hobbies</h2>
+      </div>
+      <div class="row g-4">
+
+      <!-- CARD -->
+      <div class="col-sm-6 col-lg-4 ">
+        <div class="card shadow-sm">
+           <div class="card-body">
+              <h5 class="card-title text-center">Running & Fitness</h5>
+                <button class="btn btn-dark w-100 p-5" style="background-color:#3e3054"><p>Running and fitness are powerful, habits that enhance physical health, and build the discipline necessary for achieving long-term goals.</p></button>
+           </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4 ">
+        <div class="card shadow-sm">
+           <div class="card-body">
+              <h5 class="card-title text-center">Reading</h5>
+               <button class="btn btn-dark w-100 p-5" style="background-color:#3e3054"><p>Reading is a foundational activity that expands the mind's horizons, sharpens critical thought, and offers infinite knowledge and escapism.</p></button>
+           </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="card shadow-sm">
+           <div class="card-body">
+              <h5 class="card-title text-center">Sports</h5>
+               <button class="btn btn-dark w-100 p-5" style="background-color:#3e3054"><p>Sports providing essential stress relief, boosting physical health, and developing invaluable soft skills like teamwork and discipline.</p></button>
+           </div>
+        </div>
+      </div>
+
+
+      </div>
+      
+    </div>
+  </section>
+
+ <!-- Contact Section -->
+  <section id="contact"  class="py-5  text-light">
+    <div class="container">
+      <h2 class="text-center mb-5">Contact</h2>
+      <div class="row justify-content-center" style="background-color: bl;">
+        <div class="col-lg-12">
+          <form id="contactForm" class="bg- text-light p-4 rounded shadow" novalidate>
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" class="form-control bg-secondary text-light" id="name"  required>
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control bg-secondary text-light" id="email"  required>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea class="form-control bg-secondary text-light" style="resize:none" id="message"  rows="5" required></textarea>
+              <div class="invalid-feedback">Please enter your message.</div>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+          <div id="formSuccess" class="alert alert-success mt-3 d-none" role="alert">
+            Thank you! Your message has been sent.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer with Social Media Icons -->
+  <footer id="footer"class="bg-dark text-light py-4">
+    <div class="container text-center">
+      
+      <div class="col-md-12 text-center text-md-center">
+                    <p class="mb-0 text-light">&copy; 2025 Hariom Parashar. All rights reserved.</p>
+                </div>
+                <div class="col-md-12 text-center text-md-center">
+                    <div class="d-flex justify-content-center justify-content-md-center gap-3 mt-3">
+                        <div class="">
+            <h2 class="text-center  ">
+                <a class="text-light " href="https://www.facebook.com/"><i class="fa-brands fa-facebook"> </i></a>
+                <a class="text-light " href="https://x.com/"><i class="fa-brands fa-twitter"> </i></a>
+                <a class="text-light " href="https://github.com"><i class="fa-brands fa-github"> </i></a>
+                <a class="text-light " href="https://www.linkedin.com"><i class="fa-brands fa-linkedin-in"></i></a>
+            </h2>
+            </div>
+                      
+                    </div>
+                </div>
+    </div>
+  </footer>
+
+
+
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script type="text/javascript">
+        $('.js-scroll-trigger').click(function () {
+            $('.navbar-collapse').collapse('hide');
+        });
+    </script>
+
+
+
+  <!--  <script>
+     // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+       
+        // Animate skill bars on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const skillBars = entry.target.querySelectorAll('.skill-progress');
+                    skillBars.forEach(bar => {
+                        bar.style.width = bar.style.width;
+                    });
+                }
+            });
+        });
+
+        document.querySelectorAll('#skills .card').forEach(card => {
+            observer.observe(card);
+        });                 
+    </script>     -->
+
+
+  <!-- Bootstrap JS, Custom JS -->
+  <!-- ... (as above) ... -->
+</body>
+</html>
